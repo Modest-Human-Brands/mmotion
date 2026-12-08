@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NotField, NotForm } from 'notform'
+import { Field, Form } from 'notform'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -93,7 +93,7 @@ async function next() {
     title="Make it yours"
     subtitle="Fill this once. Every design you create will use your logo, colours and font."
   >
-    <NotForm :form="brand.form" class="flex flex-col gap-3.5" @submit.prevent>
+    <Form :form="brand.form" class="flex flex-col gap-3.5" @submit.prevent>
       <UiLogoUpload v-model="org.logo" />
 
       <UiTextField v-model="org.name" label="Business name" />
@@ -101,12 +101,12 @@ async function next() {
       <UiTextField v-model="org.address" label="Address" hint="optional" multiline :rows="3" />
 
       <div class="grid grid-cols-3 gap-3">
-        <NotField v-slot="{ events }" path="primary">
+        <Field v-slot="{ events }" path="primary">
           <UiColorField v-model="org.primary" label="Primary" @focusout="events.onBlur" />
-        </NotField>
-        <NotField v-slot="{ events }" path="accent">
+        </Field>
+        <Field v-slot="{ events }" path="accent">
           <UiColorField v-model="org.accent" label="Accent" @focusout="events.onBlur" />
-        </NotField>
+        </Field>
         <UiFontPicker
           v-model="org.font"
           label="Font"
@@ -126,7 +126,7 @@ async function next() {
         @click="toggle('contact')"
       />
       <div v-if="open === 'contact'" class="grid grid-cols-2 gap-3" data-testid="contact-fields">
-        <NotField v-slot="{ errors, events }" path="contactEmail">
+        <Field v-slot="{ errors, events }" path="contactEmail">
           <UiTextField
             v-model="org.contactEmail"
             label="Contact email"
@@ -135,8 +135,8 @@ async function next() {
             @focusout="events.onBlur"
             @input="events.onInput"
           />
-        </NotField>
-        <NotField v-slot="{ errors, events }" path="billingEmail">
+        </Field>
+        <Field v-slot="{ errors, events }" path="billingEmail">
           <UiTextField
             v-model="org.billingEmail"
             label="Billing email"
@@ -145,7 +145,7 @@ async function next() {
             @focusout="events.onBlur"
             @input="events.onInput"
           />
-        </NotField>
+        </Field>
         <UiTextField v-model="org.phone" label="Phone" type="tel" />
         <UiTextField v-model="org.whatsapp" label="WhatsApp" type="tel" hint="optional" />
       </div>
@@ -158,7 +158,7 @@ async function next() {
         @click="toggle('online')"
       />
       <div v-if="open === 'online'" class="grid grid-cols-2 gap-3" data-testid="online-fields">
-        <NotField v-slot="{ errors, events }" path="website">
+        <Field v-slot="{ errors, events }" path="website">
           <UiTextField
             v-model="org.website"
             label="Website"
@@ -168,8 +168,8 @@ async function next() {
             @focusout="events.onBlur"
             @input="events.onInput"
           />
-        </NotField>
-        <NotField
+        </Field>
+        <Field
           v-for="key in SOCIAL_KEYS"
           :key="key"
           v-slot="{ errors, events }"
@@ -183,9 +183,9 @@ async function next() {
             @focusout="events.onBlur"
             @input="events.onInput"
           />
-        </NotField>
+        </Field>
       </div>
-    </NotForm>
+    </Form>
 
     <template #note>
       {{ brand.saved ? 'Saved on this device' : 'Unsaved changes' }}

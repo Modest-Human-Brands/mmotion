@@ -409,8 +409,8 @@ const smallButton =
                 @change="toggle(member.name, index)"
               />
               <span
-                ><b class="text-white">{{ difference.aspect }}</b
-                >: {{ difference.current }} → {{ difference.reference }}</span
+                ><b class="text-white">{{ difference.aspect }}</b>: {{ difference.current }} →
+                {{ difference.reference }}</span
               >
             </label>
             <p

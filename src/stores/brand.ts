@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { useNotForm } from 'notform'
+import { useForm } from 'notform'
 import { ref, watch } from 'vue'
 
 import { loadGoogleFont } from '@/domain/fonts'
@@ -13,7 +13,7 @@ import { organizationFormSchema } from '@/domain/organizationForm'
 
 /** The organization profile: brand colours, font, logo and contact details, saved on this device. */
 export const useBrandStore = defineStore('brand', () => {
-  const form = useNotForm({ schema: organizationFormSchema, initialValues: loadOrganization() })
+  const form = useForm({ schema: organizationFormSchema, initialValues: loadOrganization() })
   const organization = form.values as OrganizationProfile
   const saved = ref(true)
 

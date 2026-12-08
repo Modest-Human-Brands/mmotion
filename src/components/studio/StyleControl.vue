@@ -67,9 +67,7 @@ function choose(id: string) {
       :aria-expanded="open"
       @click="open = !open"
     >
-      <span
-        >Art style <span class="font-normal text-light-400">· {{ shown }}</span></span
-      >
+      <span>Art style <span class="font-normal text-light-400">· {{ shown }}</span></span>
       <span class="text-xs text-light-400">{{ open ? 'Hide' : 'Change' }}</span>
     </button>
     <template v-if="open">
